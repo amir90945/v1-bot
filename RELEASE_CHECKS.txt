@@ -1,0 +1,48 @@
+VordexFX PRO Bot 3.2.9 — Release validation
+Date: 2026-06-23
+
+Checks completed:
+- Signal image rendering runs in a bounded dedicated thread pool: PASS
+- README archive/folder commands match the final package name: PASS
+- No pytest/ruff/python cache artifacts in final ZIP: PASS
+- Python source compilation: PASS
+- Ruff static analysis: PASS
+- Bandit security scan: PASS (no findings)
+- Dependency consistency (pip check): PASS
+- Automated tests: 69 PASS
+- Telegram Application construction without network: PASS
+- Runtime watchdog job registration: PASS
+- Database fail-closed behavior and original-file preservation: PASS
+- Database v2/v3/v4 migration and canonical structure validation: PASS
+- Atomic transaction rollback: PASS
+- Single-process OS lock: PASS
+- Payment configuration gating: PASS
+- Approval concurrency claim/finalization: PASS
+- Approval failure leaves order pending and VIP inactive: PASS
+- Stale approval invite revocation/recovery: PASS
+- Pending-order pagination/detail handler registration: PASS
+- VIP expiration retry and ban/unban resume: PASS
+- Transactional VIP extension: PASS
+- Exact 0.10 lot calculation and extreme-input rejection: PASS
+- Signal BUY/SELL, exact symbol, ordered unique targets: PASS
+- Maximum symbol/price/handle/10-target image generation: PASS
+- Contest tie ranking, deadline retry and bounded history: PASS
+- Conversation back-button registration: PASS
+- Heartbeat read/write and Docker healthcheck static validation: PASS
+- Docker named-volume validation: PASS
+- Systemd source/secret ownership hardening: PASS
+- Preflight token redaction and writable-directory validation: PASS
+- Custom DB_FILE backup behavior: PASS
+- No real bot token, .env, default coupons or payment placeholders included: PASS
+- ZIP path/symlink/encryption inspection: PASS
+
+Environment limitations:
+- Real Telegram token/channel End-to-End test must be completed on the deployment VPS with scripts/preflight.py --online.
+- Docker Engine was unavailable in the build environment; Dockerfile/Compose were statically validated and must be built once on the VPS.
+
+Before deployment:
+1. Copy .env.example to .env and enter real Telegram values.
+2. Run scripts/preflight.py --online.
+3. Start the bot.
+4. Configure VIP payment details in the admin panel.
+5. Run scripts/preflight.py --online --strict-payment.
